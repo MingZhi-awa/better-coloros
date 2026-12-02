@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BetterColorOS</string>
+    <string name="module_description">An all-in-one Xposed optimization module for ColorOS 16 system and built-in apps</string>
+    <string name="home_title">BetterColorOS</string>
+    <string name="home_subtitle">ColorOS 16 Optimization Suite</string>
+    <string name="home_category_status">Module Status</string>
+    <string name="home_status_active">Module Active</string>
+    <string name="home_status_active_subtitle">Active · %1$s %2$s (API %3$d)</string>
+    <string name="home_status_inactive">Module Not Active</string>
+    <string name="home_status_inactive_subtitle">Module Not Active</string>
+    <string name="home_category_scopes">Module Scopes</string>
+    <string name="home_scope_not_installed">Not installed</string>
+    <string name="home_scope_enabled_count">%1$d optimization(s) enabled</string>
+    <string name="home_scope_none_enabled">No optimizations enabled</string>
+    <string name="home_search_placeholder">Search feature name or description</string>
+    <string name="home_search_clear">Clear</string>
+    <string name="home_search_empty_title">No matching features found</string>
+    <string name="home_search_empty_summary">Try a different keyword</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+
+    <string name="scope_sogou_name">Sogou Input OEM</string>
+    <string name="scope_sogou_category_ui">Toolbar &amp; Floating UI</string>
+    <string name="scope_sogou_hide_ai_writer_title">Hide AI Writing Floating Icon</string>
+    <string name="scope_sogou_hide_ai_writer_summary">Hide the AI writing entrance icon on the keyboard toolbar</string>
+    <string name="action_restart_scope">Restart</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_confirm">Confirm</string>
+    <string name="scope_restart_dialog_title">Restart %1$s?</string>
+    <string name="scope_restart_dialog_summary">Force stop %1$s</string>
+    <string name="scope_not_running">%1$s is not running</string>
+    <string name="scope_restart_success">Restarted %1$s</string>
+    <string name="scope_restart_failed">Operation failed: %1$s</string>
+
+    <string name="scope_sec_perm_name">Permission Manager</string>
+    <string name="scope_sec_perm_category_permissions">Permissions</string>
+    <string name="scope_sec_perm_read_apps_title">Remove Read App List Whitelist</string>
+    <string name="scope_sec_perm_read_apps_summary">Remove whitelist exemptions to manage read installed apps permission for all third-party apps</string>
+
+    <string name="scope_sys_name">System Framework</string>
+    <string name="scope_sys_category_launch">Launch Control</string>
+    <string name="scope_sys_app_start_title">Remove Chained Launch Popup</string>
+    <string name="scope_sys_app_start_summary">Remove "XX wants to open XX" confirmation popup when launching apps</string>
+
+    <string name="scope_settings_name">Settings</string>
+    <string name="scope_settings_category_app_manager">App Management</string>
+    <string name="scope_settings_show_system_title">Show System Apps by Default</string>
+    <string name="scope_settings_show_system_summary">Show system apps by default on the App Management page</string>
+    <string name="scope_settings_show_app_size_title">Show App Size</string>
+    <string name="scope_settings_show_app_size_summary">Show app storage size on the right side of the App Management page</string>
+    <string name="scope_settings_category_app_details">App Details</string>
+    <string name="scope_settings_disable_no_pwd_title">Disable App Without Password</string>
+    <string name="scope_settings_disable_no_pwd_summary">Skip lock screen password confirmation when disabling an app on the App Details page</string>
+    <string name="scope_settings_category_about_device">About Device</string>
+    <string name="scope_settings_ota_card_title">Version Card Display</string>
+    <string name="scope_settings_ota_card_summary">Control how the ColorOS version card is displayed on the About Device page</string>
+    <string name="scope_settings_ota_card_default">Default</string>
+    <string name="scope_settings_ota_card_force_show">Force Show</string>
+    <string name="scope_settings_ota_card_force_hide">Force Hide</string>
+    <string name="scope_settings_category_system_update">System &amp; Update</string>
+    <string name="scope_settings_system_update_title">Software Update Entry</string>
+    <string name="scope_settings_system_update_summary">Control how the Software Update entry is displayed on the System &amp; Update page</string>
+
+    <string name="scope_codebook_name">Password Manager</string>
+    <string name="scope_codebook_category_autofill">Verification Code Autofill</string>
+    <string name="scope_codebook_instant_sms_title">Instant Verification Code Fill</string>
+    <string name="scope_codebook_instant_sms_summary">Input the full verification code at once when tapping the SMS code bubble instead of character by character</string>
+    <string name="scope_codebook_sms_delay_title">Custom Delay</string>
+    <string name="scope_codebook_sms_delay_summary">Per-character delay: %1$d ms</string>
+    <string name="scope_codebook_sms_delay_dialog_summary">Set the per-character delay when typing verification codes\n(0-5000 ms, default 150)</string>
+    <string name="scope_codebook_sms_delay_label">Delay (ms)</string>
+
+    <string name="scope_launcher_name">System Launcher</string>
+    <string name="scope_launcher_category_widgets">Desktop Widgets</string>
+    <string name="scope_launcher_block_widget_click_title">Allow Locking Desktop Cards</string>
+    <string name="scope_launcher_block_widget_click_summary">Long-press desktop cards to lock or unlock, ignoring taps to prevent accidental clicks</string>
+
+    <string name="settings_title">Module Settings</string>
+    <string name="settings_category_appearance">Appearance</string>
+    <string name="settings_theme_mode">Color Mode</string>
+    <string name="settings_theme_system">Follow System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_category_integration">Integration</string>
+    <string name="settings_module_entry_title">Show Module Entry in Settings</string>
+    <string name="settings_module_entry_summary">Show BetterColorOS shortcut at the top of Settings → System &amp; Update</string>
+    <string name="settings_hide_launcher_icon_title">Hide Launcher Icon</string>
+    <string name="settings_hide_launcher_icon_summary">Hide the app icon from the launcher; still accessible via Settings or LSPosed</string>
+    <string name="settings_blur_title">COUI 17 Material Blur</string>
+    <string name="settings_blur_summary">Enable frosted glass blur on top bars and overlays</string>
+    <string name="settings_category_about">About</string>
+    <string name="settings_about_version">Version</string>
+    <string name="settings_about_developer">Developer</string>
+    <string name="settings_about_developer_value">RainView</string>
+    <string name="settings_about_repo_title">Source Code</string>
+    <string name="settings_about_repo_url">https://github.com/RainView-ovo/better-coloros</string>
+    <string name="settings_about_api">Xposed Framework</string>
+    <string name="settings_about_framework_value">%1$s %2$s (API %3$d)</string>
+    <string name="settings_about_api_value_inactive">libxposed API 102 (Inactive)</string>
+    <string name="settings_about_credits_title">Open Source Credits</string>
+    <string name="settings_about_credits_summary">libxposed · DexKit · COUI KMP</string>
+    <string name="credits_category_libraries">Open Source Libraries</string>
+    <string name="credits_libxposed_api_desc">Modern Xposed API specification</string>
+    <string name="credits_libxposed_service_desc">Xposed module service and remote preferences</string>
+    <string name="credits_dexkit_desc">High-performance runtime DEX analysis library</string>
+    <string name="credits_coui_desc">ColorOS-styled Compose Multiplatform UI library</string>
+    <string name="credits_open_url_failed">No browser available to open link</string>
+    <string name="prefs_unavailable">Xposed service is not bound; settings cannot be synced to target apps</string>
+</resources>
