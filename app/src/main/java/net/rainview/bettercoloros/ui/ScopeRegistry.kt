@@ -1,6 +1,7 @@
 package net.rainview.bettercoloros.ui
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -74,10 +75,25 @@ object ScopeRegistry {
         ),
     )
 
-    fun resolveAllSorted(context: Context): List<ResolvedScopeApp> {
+    fun isScopeEnabled(packageName: String, activeScopes: Set<String>?): Boolean {
+        if (activeScopes == null) return true
+        return if (packageName == PrefKeys.SYSTEM_FRAMEWORK_PKG) {
+            PrefKeys.SYSTEM_FRAMEWORK_PKG in activeScopes || "system" in activeScopes
+        } else {
+            packageName in activeScopes
+        }
+    }
+
+    fun resolveAllSorted(
+        context: Context,
+        activeScopes: Set<String>? = null,
+    ): List<ResolvedScopeApp> {
         val collator = Collator.getInstance(Locale.getDefault())
         return scopes
+            .asSequence()
+            .filter { isScopeEnabled(it.packageName, activeScopes) }
             .map { resolve(context, it) }
+            .filter { it.installed }
             .sortedWith { a, b ->
                 val aIsSystem = a.spec.packageName == PrefKeys.SYSTEM_FRAMEWORK_PKG
                 val bIsSystem = b.spec.packageName == PrefKeys.SYSTEM_FRAMEWORK_PKG
@@ -86,6 +102,7 @@ object ScopeRegistry {
                     else -> collator.compare(a.displayName, b.displayName)
                 }
             }
+            .toList()
     }
 
     fun resolveLabel(
@@ -105,6 +122,9 @@ object ScopeRegistry {
         return try {
             val info = pm.getPackageInfo(spec.packageName, PackageManager.PackageInfoFlags.of(0))
             val appInfo = info.applicationInfo
+            val isAvailable = appInfo != null &&
+                (appInfo.flags and ApplicationInfo.FLAG_INSTALLED) != 0 &&
+                appInfo.enabled
             val label = appInfo?.loadLabel(pm)?.toString() ?: context.getString(spec.fallbackNameRes)
             val iconBitmap = appInfo?.loadIcon(pm)?.toImageBitmap()
             ResolvedScopeApp(
@@ -112,7 +132,7 @@ object ScopeRegistry {
                 displayName = label,
                 versionName = info.versionName,
                 icon = iconBitmap,
-                installed = true,
+                installed = isAvailable,
             )
         } catch (_: Throwable) {
             ResolvedScopeApp(

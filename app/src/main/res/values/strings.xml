@@ -107,4 +107,15 @@
     <string name="credits_coui_desc">ColorOS-styled Compose Multiplatform UI library</string>
     <string name="credits_open_url_failed">No browser available to open link</string>
     <string name="prefs_unavailable">Xposed service is not bound; settings cannot be synced to target apps</string>
+    <string name="action_config_backup">Backup &amp; Restore</string>
+    <string name="config_backup_dialog_title">Backup &amp; Restore</string>
+    <string name="config_export_title">Export Config</string>
+    <string name="config_export_summary">Save current module settings as a JSON file</string>
+    <string name="config_import_title">Import Config</string>
+    <string name="config_import_summary">Restore module settings from a JSON config file</string>
+    <string name="config_export_success">Config exported</string>
+    <string name="config_export_failed">Export failed: %1$s</string>
+    <string name="config_import_success">Imported %1$d settings</string>
+    <string name="config_import_invalid">Invalid or unsupported config file</string>
+    <string name="config_import_failed">Import failed: %1$s</string>
 </resources>

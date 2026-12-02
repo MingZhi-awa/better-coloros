@@ -107,4 +107,15 @@
     <string name="credits_coui_desc">ColorOS 风格 Compose Multiplatform 组件库</string>
     <string name="credits_open_url_failed">未找到可用浏览器</string>
     <string name="prefs_unavailable">Xposed 服务未连接，当前无法将配置同步至目标应用</string>
+    <string name="action_config_backup">导入导出配置</string>
+    <string name="config_backup_dialog_title">导入导出配置</string>
+    <string name="config_export_title">导出配置</string>
+    <string name="config_export_summary">将当前模块配置保存为 JSON 文件</string>
+    <string name="config_import_title">导入配置</string>
+    <string name="config_import_summary">从 JSON 配置文件恢复模块设置</string>
+    <string name="config_export_success">配置已导出</string>
+    <string name="config_export_failed">导出失败：%1$s</string>
+    <string name="config_import_success">已导入 %1$d 项配置</string>
+    <string name="config_import_invalid">无效或不受支持的配置文件</string>
+    <string name="config_import_failed">导入失败：%1$s</string>
 </resources>

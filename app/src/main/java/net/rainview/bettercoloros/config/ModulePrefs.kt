@@ -90,6 +90,9 @@ object XposedBridgeState {
     var hostFrameworkInfo by mutableStateOf<Triple<String, String, Int>?>(null)
         private set
 
+    var activeScopes by mutableStateOf<Set<String>?>(null)
+        private set
+
     var remotePrefs by mutableStateOf<SharedPreferences?>(null)
         private set
 
@@ -154,6 +157,7 @@ object XposedBridgeState {
                         boundService.frameworkVersion,
                         boundService.apiVersion,
                     )
+                    activeScopes = runCatching { boundService.scope.toSet() }.getOrNull()
                     runCatching {
                         val prefs = boundService.getRemotePreferences(PrefKeys.REMOTE_PREFS_NAME)
                         remotePrefs = prefs
@@ -167,6 +171,7 @@ object XposedBridgeState {
                 override fun onServiceDied(diedService: XposedService) {
                     if (service == diedService) {
                         service = null
+                        activeScopes = null
                         remotePrefs = null
                     }
                 }
@@ -174,6 +179,12 @@ object XposedBridgeState {
         } catch (t: Throwable) {
             Log.e(TAG, "Failed to register XposedServiceHelper listener", t)
         }
+    }
+
+    fun refreshActiveScopes() {
+        val currentService = service ?: return
+        runCatching { currentService.scope.toSet() }
+            .onSuccess { activeScopes = it }
     }
 
     internal fun awaitRemotePrefs(timeoutMs: Long = 1500L): SharedPreferences? {

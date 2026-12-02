@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -20,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,6 +44,7 @@ import io.github.suqi8.coui.kmp.preference.ArrowPreference
 import io.github.suqi8.coui.kmp.theme.COUITheme
 import net.rainview.bettercoloros.R
 import net.rainview.bettercoloros.config.XposedBridgeState
+import net.rainview.bettercoloros.ui.ConfigBackupAction
 import net.rainview.bettercoloros.ui.CouiPage
 import net.rainview.bettercoloros.ui.FeatureRegistry
 import net.rainview.bettercoloros.ui.Route
@@ -51,13 +57,29 @@ fun HomeScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
-    val resolvedScopes = remember(context) {
-        ScopeRegistry.resolveAllSorted(context)
+    var resumeTick by remember { mutableIntStateOf(0) }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                XposedBridgeState.refreshActiveScopes()
+                resumeTick++
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    val resolvedFeatures = remember(context) {
-        FeatureRegistry.resolveAll(context)
+    val activeScopes = XposedBridgeState.activeScopes
+    val resolvedScopes = remember(context, activeScopes, resumeTick) {
+        ScopeRegistry.resolveAllSorted(context, activeScopes)
+    }
+    val visiblePackages = remember(resolvedScopes) {
+        resolvedScopes.mapTo(mutableSetOf()) { it.spec.packageName }
+    }
+    val resolvedFeatures = remember(context, visiblePackages, resumeTick) {
+        FeatureRegistry.resolveAll(context).filter { it.spec.scopePackage in visiblePackages }
     }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var searchExpanded by rememberSaveable { mutableStateOf(false) }
@@ -97,12 +119,13 @@ fun HomeScreen(
     CouiPage(
         title = stringResource(R.string.home_title),
         modifier = modifier,
-        subtitle = statusSubtitle,
+        subtitle = if (onBack == null) statusSubtitle else "",
         onBack = onBack,
-        useLargeTitle = true,
+        useLargeTitle = onBack == null,
         topBarVisible = !searchExpanded,
         listState = listState,
         actions = {
+            ConfigBackupAction()
             IconButton(onClick = { onNavigate(Route.ModuleSettings) }) {
                 Icon(
                     imageVector = COUIIcons.Settings,

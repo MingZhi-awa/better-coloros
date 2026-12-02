@@ -24,8 +24,11 @@ android {
         applicationId = "net.rainview.bettercoloros"
         minSdk = 33
         targetSdk = 36
-        versionCode = 26120201
-        versionName = "26.12.02"
+        versionCode = 26120202
+        versionName = "26.12.02.1"
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     val releaseStoreFile = signingProp("SIGNING_STORE_FILE", "storeFile")
@@ -53,7 +56,8 @@ android {
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -80,6 +84,15 @@ android {
     packaging {
         resources {
             merges += "META-INF/xposed/*"
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "META-INF/*.version",
+                "META-INF/**/LICENSE.txt",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*",
+                "DebugProbesKt.bin",
+                "kotlin-tooling-metadata.json",
+            )
         }
     }
 }
