@@ -47,7 +47,6 @@ import net.rainview.bettercoloros.ui.ColorOSMotion
 import net.rainview.bettercoloros.ui.Route
 import net.rainview.bettercoloros.ui.screens.CodeBookScopeScreen
 import net.rainview.bettercoloros.ui.screens.HomeScreen
-import net.rainview.bettercoloros.ui.screens.LauncherScopeScreen
 import net.rainview.bettercoloros.ui.screens.ModuleSettingsScreen
 import net.rainview.bettercoloros.ui.screens.OpenSourceCreditsScreen
 import net.rainview.bettercoloros.ui.screens.SecurityPermissionScreen
@@ -169,9 +168,6 @@ class MainActivity : ComponentActivity() {
                                         onBack = { currentRoute = Route.Home },
                                     )
                                     Route.CodeBookSettings -> CodeBookScopeScreen(
-                                        onBack = { currentRoute = Route.Home },
-                                    )
-                                    Route.LauncherSettings -> LauncherScopeScreen(
                                         onBack = { currentRoute = Route.Home },
                                     )
                                     Route.SystemFrameworkSettings -> SystemFrameworkScreen(

@@ -6,15 +6,26 @@
 
 **面向 ColorOS 16 的聚合优化 Xposed 模块，专注系统与内置应用体验增强。**
 
-![Platform](https://img.shields.io/badge/ColorOS-16.0.2%20(Android%2016)-0078D7?style=flat-square)
+![Platform](https://img.shields.io/badge/ColorOS-16.0.2%20%7C%2017.0.0-0078D7?style=flat-square)
 ![Device](https://img.shields.io/badge/Tested%20on-OnePlus%20Ace%203%20Pro-EB0028?style=flat-square)
 ![Framework](https://img.shields.io/badge/Xposed-libxposed%20API%20102%20%7C%20LSPosed-4CAF50?style=flat-square)
-![Version](https://img.shields.io/badge/Version-26.12.02-informational?style=flat-square)
+![Version](https://img.shields.io/badge/Version-26.12.02.2--coloros17-informational?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 </div>
 
 ---
+
+> **关于本 Fork**：本仓库为 [RainView-ovo/better-coloros](https://github.com/RainView-ovo/better-coloros) 的 Fork，由 **猫羽bot** 针对 **ColorOS 17.0.0（Android 17）** 做了适配：逐项核对了各作用域 Hook 目标的类名与方法签名，并移除了在 ColorOS 17 中已被重构、无法继续工作的「锁定桌面卡片」功能。
+
+## 版本兼容性
+
+| 系统版本 | 状态 | 说明 |
+| :--- | :--- | :--- |
+| ColorOS 16.0.2（Android 16） | 上游支持 | 全部功能（含桌面锁定卡片） |
+| ColorOS 17.0.0（Android 17） | 本 Fork 适配 | 已移除桌面锁定卡片，其余功能在类名与方法签名层面核对通过 |
+
+ColorOS 17 中 `com.android.launcher3.popup.PopupContainerWithArrow` 与 `OplusPopupContainerWithArrow` 已被 `ArrowPopup` / `OplusAlertPopup` 取代，桌面长按菜单结构发生变化，因此本 Fork 删除了该功能及其作用域，避免在桌面进程里做无效注入。
 
 ## ✨ 功能特性
 
@@ -23,9 +34,6 @@
 ### 🛠️ 系统限制与权限管理
 - **移除链式启动弹窗**：屏蔽应用间跳转时的「XX 想要打开 XX」二次确认弹窗，跳转更流畅。
 - **移除读取应用列表权限白名单**：解除系统内置白名单豁免，允许在权限管理中管控全部第三方应用的「读取应用列表」权限。
-
-### 🖥️ 桌面与交互增强
-- **允许锁定桌面卡片**：在系统桌面卡片、小组件与快捷方式的长按菜单中新增「锁定卡片 / 解锁卡片」选项。锁定后点击卡片无反应，防止日常误触，同时不影响长按菜单与拖动排序。
 
 ### ⌨️ 输入法与辅助填充
 - **验证码一键全部输入**：点击短信验证码气泡时直接一次性填充完整验证码，告别逐位延迟输入。
@@ -49,7 +57,7 @@
 ## 📱 环境要求与使用说明
 
 ### 运行环境
-- **系统与机型**：仅针对 **ColorOS 16.0.2（Android 16）** 进行适配，实测机型为 **一加 Ace 3 Pro**（其他系统版本或机型未适配与验证，不保证兼容）。
+- **系统与机型**：上游适配 **ColorOS 16.0.2（Android 16）**，实测机型为 **一加 Ace 3 Pro**；本 Fork 额外在 **ColorOS 17.0.0（Android 17） / 一加 Turbo 6（PLU110）** 上逐项核对了 Hook 目标。其他系统版本或机型仍未适配与验证，不保证兼容。
 - **框架要求**：设备已获取 Root 权限，并安装支持 `libxposed` API 102 的 Xposed 框架（推荐 **LSPosed**）。
 
 ### 推荐勾选的作用域
@@ -59,7 +67,6 @@
 | :--- | :--- | :--- |
 | 系统框架 | `system` | 链式启动弹窗移除（修改开关后需重启手机生效） |
 | 设置 | `com.android.settings` | 应用管理、停用免密、更新入口、版本卡片及设置内嵌入口 |
-| 系统桌面 | `com.android.launcher` | 桌面卡片与小组件防误触锁定 |
 | 密码本 | `com.coloros.codebook` | 短信验证码一键填充与自定义输入延迟 |
 | 权限管理 | `com.oplus.securitypermission` | 读取应用列表权限白名单移除 |
 | 搜狗输入法定制版 | `com.sohu.inputmethod.sogouoem` | 隐藏键盘顶部 AI 写作浮标 |

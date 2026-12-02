@@ -45,8 +45,42 @@ object SecurityPermissionHook {
             return
         }
 
-        val targetClass = runCatching { candidates.first().getInstance(classLoader) }.getOrNull() ?: return
-        module.log(Log.INFO, TAG, "Matched ReadAppsPermUtils class: ${targetClass.name}")
+        val loadedClasses = candidates.mapNotNull { candidate ->
+            runCatching { candidate.getInstance(classLoader) }.getOrNull()
+        }
+        if (loadedClasses.isEmpty()) {
+            module.log(Log.WARN, TAG, "ReadApps candidate classes could not be loaded")
+            return
+        }
+
+        // ColorOS 17 起该实现的类名被混淆（com.oplusos.securitypermission.permission.utils.z），
+        // 只靠字符串匹配可能命中多个类，所以优先选真正带有目标方法签名的那个。
+        val signatureMatched = loadedClasses.firstOrNull { candidate ->
+            hasDeclaredMethod(
+                candidate,
+                Boolean::class.javaPrimitiveType!!,
+                Context::class.java,
+                PackageInfo::class.java,
+                Int::class.javaPrimitiveType!!,
+            )
+        }
+        val targetClass = signatureMatched
+            ?: loadedClasses.firstOrNull { candidate ->
+                hasDeclaredMethod(candidate, Boolean::class.javaPrimitiveType!!, PackageInfo::class.java)
+            }
+            ?: loadedClasses.first()
+        if (signatureMatched == null) {
+            module.log(
+                Log.WARN,
+                TAG,
+                "No candidate exposes the expected read_apps signature, falling back to ${targetClass.name}",
+            )
+        }
+        module.log(
+            Log.INFO,
+            TAG,
+            "Matched read_apps class: ${targetClass.name} (${loadedClasses.size} candidate(s))",
+        )
 
         findMethodBySignature(targetClass, Boolean::class.javaPrimitiveType!!, Context::class.java, PackageInfo::class.java, Int::class.javaPrimitiveType!!)
             ?.let { method ->
@@ -72,6 +106,14 @@ object SecurityPermissionHook {
     private fun isSystemApp(pi: PackageInfo?): Boolean {
         val ai = pi?.applicationInfo ?: return false
         return (ai.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0
+    }
+
+    private fun hasDeclaredMethod(
+        owner: Class<*>,
+        returnType: Class<*>,
+        vararg params: Class<*>,
+    ): Boolean = owner.declaredMethods.any { method ->
+        method.returnType == returnType && method.parameterTypes.contentEquals(params)
     }
 
     private fun findMethodBySignature(

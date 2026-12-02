@@ -8,7 +8,6 @@ import io.github.libxposed.api.XposedModuleInterface.PackageLoadedParam
 import io.github.libxposed.api.XposedModuleInterface.SystemServerStartingParam
 import net.rainview.bettercoloros.config.PrefKeys
 import net.rainview.bettercoloros.xposed.hooks.CodeBookHook
-import net.rainview.bettercoloros.xposed.hooks.LauncherHook
 import net.rainview.bettercoloros.xposed.hooks.SecurityPermissionHook
 import net.rainview.bettercoloros.xposed.hooks.SettingsHook
 import net.rainview.bettercoloros.xposed.hooks.SogouHook
@@ -61,10 +60,6 @@ class ModuleMain : XposedModule() {
 
         @Volatile
         var codebookSmsInputDelayMs: Int = PrefKeys.DEFAULT_CODEBOOK_SMS_INPUT_DELAY_MS
-            private set
-
-        @Volatile
-        var launcherBlockWidgetClick: Boolean = false
             private set
 
         @Volatile
@@ -143,15 +138,6 @@ class ModuleMain : XposedModule() {
                     getSmsInputDelayMs = { codebookSmsInputDelayMs.toLong() },
                 )
             }
-
-            PrefKeys.LAUNCHER_PKG -> {
-                initRemotePrefs()
-                LauncherHook.init(
-                    module = this,
-                    classLoader = param.defaultClassLoader,
-                    isBlockWidgetClickEnabled = { launcherBlockWidgetClick },
-                )
-            }
         }
     }
 
@@ -179,7 +165,6 @@ class ModuleMain : XposedModule() {
                 PrefKeys.CODEBOOK_SMS_INPUT_DELAY_MS,
                 PrefKeys.DEFAULT_CODEBOOK_SMS_INPUT_DELAY_MS,
             ).coerceIn(0, 5000)
-            launcherBlockWidgetClick = prefs.getBoolean(PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK, false)
             val listener = SharedPreferences.OnSharedPreferenceChangeListener { sp, key ->
                 when (key) {
                     PrefKeys.SOGOU_HIDE_AI_WRITER -> {
@@ -217,9 +202,6 @@ class ModuleMain : XposedModule() {
                             key,
                             PrefKeys.DEFAULT_CODEBOOK_SMS_INPUT_DELAY_MS,
                         ).coerceIn(0, 5000)
-                    }
-                    PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK -> {
-                        launcherBlockWidgetClick = sp.getBoolean(key, false)
                     }
                 }
             }

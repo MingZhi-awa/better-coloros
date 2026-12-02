@@ -71,11 +71,6 @@
     <string name="scope_codebook_sms_delay_dialog_summary">设置逐位输入验证码时的字符间隔\n（0-5000 毫秒，默认 150）</string>
     <string name="scope_codebook_sms_delay_label">延迟时间 (ms)</string>
 
-    <string name="scope_launcher_name">系统桌面</string>
-    <string name="scope_launcher_category_widgets">桌面组件</string>
-    <string name="scope_launcher_block_widget_click_title">允许锁定桌面卡片</string>
-    <string name="scope_launcher_block_widget_click_summary">长按桌面卡片可锁定或解锁，锁定后点击无反应以防误触</string>
-
     <string name="settings_title">模块设置</string>
     <string name="settings_category_appearance">外观</string>
     <string name="settings_theme_mode">颜色模式</string>

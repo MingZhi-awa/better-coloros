@@ -36,7 +36,6 @@ object ConfigBackupManager {
             put(PrefKeys.SETTINGS_SHOW_MODULE_ENTRY, XposedBridgeState.settingsShowModuleEntry)
             put(PrefKeys.CODEBOOK_INSTANT_SMS_CODE, XposedBridgeState.codebookInstantSmsCode)
             put(PrefKeys.CODEBOOK_SMS_INPUT_DELAY_MS, XposedBridgeState.codebookSmsInputDelayMs)
-            put(PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK, XposedBridgeState.launcherBlockWidgetClick)
         }
         return JSONObject().apply {
             put("app", BuildConfig.APPLICATION_ID)
@@ -90,7 +89,6 @@ object ConfigBackupManager {
         applyBool(PrefKeys.SETTINGS_SHOW_MODULE_ENTRY, XposedBridgeState::setSettingsShowModuleEntry)
         applyBool(PrefKeys.CODEBOOK_INSTANT_SMS_CODE, XposedBridgeState::setCodebookInstantSmsCode)
         applyInt(PrefKeys.CODEBOOK_SMS_INPUT_DELAY_MS, XposedBridgeState::setCodebookSmsInputDelayMs)
-        applyBool(PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK, XposedBridgeState::setLauncherBlockWidgetClick)
 
         if (recognized == 0) return ConfigImportResult.InvalidFormat
         if (applied == 0) return ConfigImportResult.PrefsUnavailable

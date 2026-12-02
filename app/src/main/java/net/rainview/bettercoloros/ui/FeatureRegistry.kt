@@ -35,15 +35,6 @@ object FeatureRegistry {
             route = Route.SystemFrameworkSettings,
         ),
         FeatureItemSpec(
-            id = PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK,
-            titleRes = R.string.scope_launcher_block_widget_click_title,
-            summaryRes = R.string.scope_launcher_block_widget_click_summary,
-            categoryRes = R.string.scope_launcher_category_widgets,
-            scopePackage = PrefKeys.LAUNCHER_PKG,
-            scopeFallbackNameRes = R.string.scope_launcher_name,
-            route = Route.LauncherSettings,
-        ),
-        FeatureItemSpec(
             id = PrefKeys.CODEBOOK_INSTANT_SMS_CODE,
             titleRes = R.string.scope_codebook_instant_sms_title,
             summaryRes = R.string.scope_codebook_instant_sms_summary,

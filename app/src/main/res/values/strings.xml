@@ -71,11 +71,6 @@
     <string name="scope_codebook_sms_delay_dialog_summary">Set the per-character delay when typing verification codes\n(0-5000 ms, default 150)</string>
     <string name="scope_codebook_sms_delay_label">Delay (ms)</string>
 
-    <string name="scope_launcher_name">System Launcher</string>
-    <string name="scope_launcher_category_widgets">Desktop Widgets</string>
-    <string name="scope_launcher_block_widget_click_title">Allow Locking Desktop Cards</string>
-    <string name="scope_launcher_block_widget_click_summary">Long-press desktop cards to lock or unlock, ignoring taps to prevent accidental clicks</string>
-
     <string name="settings_title">Module Settings</string>
     <string name="settings_category_appearance">Appearance</string>
     <string name="settings_theme_mode">Color Mode</string>

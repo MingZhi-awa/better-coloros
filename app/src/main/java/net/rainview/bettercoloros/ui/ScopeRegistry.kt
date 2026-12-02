@@ -21,7 +21,6 @@ enum class Route {
     SecurityPermissionSettings,
     SettingsScope,
     CodeBookSettings,
-    LauncherSettings,
     SystemFrameworkSettings,
     ModuleSettings,
     OpenSourceCredits,
@@ -62,11 +61,6 @@ object ScopeRegistry {
             packageName = PrefKeys.CODEBOOK_PKG,
             fallbackNameRes = R.string.scope_codebook_name,
             route = Route.CodeBookSettings,
-        ),
-        ScopeAppSpec(
-            packageName = PrefKeys.LAUNCHER_PKG,
-            fallbackNameRes = R.string.scope_launcher_name,
-            route = Route.LauncherSettings,
         ),
         ScopeAppSpec(
             packageName = PrefKeys.SYSTEM_FRAMEWORK_PKG,

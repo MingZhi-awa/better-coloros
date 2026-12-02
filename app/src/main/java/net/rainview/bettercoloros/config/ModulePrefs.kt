@@ -35,9 +35,6 @@ object PrefKeys {
     const val CODEBOOK_SMS_INPUT_DELAY_MS = "codebook_sms_input_delay_ms"
     const val DEFAULT_CODEBOOK_SMS_INPUT_DELAY_MS = 150
 
-    const val LAUNCHER_PKG = "com.android.launcher"
-    const val LAUNCHER_BLOCK_WIDGET_CLICK = "launcher_block_widget_click"
-
     const val SETTINGS_PKG = "com.android.settings"
     const val SETTINGS_DEFAULT_SHOW_SYSTEM_APPS = "settings_default_show_system_apps"
     const val SETTINGS_SHOW_APP_SIZE = "settings_show_app_size"
@@ -129,9 +126,6 @@ object XposedBridgeState {
     var codebookSmsInputDelayMs by mutableIntStateOf(PrefKeys.DEFAULT_CODEBOOK_SMS_INPUT_DELAY_MS)
         private set
 
-    var launcherBlockWidgetClick by mutableStateOf(false)
-        private set
-
     fun init(context: Context? = null) {
         if (context != null) {
             appContext = context.applicationContext ?: context
@@ -214,7 +208,6 @@ object XposedBridgeState {
             PrefKeys.CODEBOOK_SMS_INPUT_DELAY_MS,
             PrefKeys.DEFAULT_CODEBOOK_SMS_INPUT_DELAY_MS,
         ).coerceIn(0, 5000)
-        launcherBlockWidgetClick = prefs.getBoolean(PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK, false)
     }
 
     fun setSogouHideAiWriter(enabled: Boolean): Boolean =
@@ -260,11 +253,6 @@ object XposedBridgeState {
     fun setCodebookSmsInputDelayMs(delayMs: Int): Boolean =
         updateRemoteInt(PrefKeys.CODEBOOK_SMS_INPUT_DELAY_MS, delayMs.coerceIn(0, 5000)) {
             codebookSmsInputDelayMs = it
-        }
-
-    fun setLauncherBlockWidgetClick(enabled: Boolean): Boolean =
-        updateRemoteBool(PrefKeys.LAUNCHER_BLOCK_WIDGET_CLICK, enabled) {
-            launcherBlockWidgetClick = it
         }
 
     private inline fun updateRemoteInt(key: String, value: Int, assign: (Int) -> Unit): Boolean {

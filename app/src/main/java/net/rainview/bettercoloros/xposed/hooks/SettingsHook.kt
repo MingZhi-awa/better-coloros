@@ -243,12 +243,16 @@ object SettingsHook {
 
                 val holder = chain.args[0] ?: return@intercept result
                 val position = chain.args[1] as? Int ?: return@intercept result
-                val viewType = getItemViewTypeMethod.invoke(adapter, position) as Int
+                val viewType = runCatching {
+                    getItemViewTypeMethod.invoke(adapter, position) as? Int
+                }.getOrNull() ?: return@intercept result
                 if (viewType == VIEW_TYPE_BUTTON_TEAM || viewType == VIEW_TYPE_NULL || viewType == VIEW_TYPE_HEADER) {
                     return@intercept result
                 }
 
-                val appPos = getAppPositionMethod.invoke(null, LIST_TYPE_MAIN, position) as Int
+                val appPos = runCatching {
+                    getAppPositionMethod.invoke(null, LIST_TYPE_MAIN, position) as? Int
+                }.getOrNull() ?: return@intercept result
                 val entries = adapterEntriesField.get(adapter) as? List<*> ?: return@intercept result
                 if (appPos < 0 || appPos >= entries.size) return@intercept result
 

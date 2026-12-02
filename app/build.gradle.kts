@@ -24,8 +24,8 @@ android {
         applicationId = "net.rainview.bettercoloros"
         minSdk = 33
         targetSdk = 36
-        versionCode = 26120202
-        versionName = "26.12.02.1"
+        versionCode = 26120203
+        versionName = "26.12.02.2"
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
